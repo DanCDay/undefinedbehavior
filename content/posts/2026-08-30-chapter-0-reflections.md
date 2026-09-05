@@ -49,33 +49,33 @@ GPU = NVIDIA GeForce RTX 5060 Laptop
 ```
 
 Whilst following the setup steps in Lesson 0.10, 0.11, and 0.12, I created the rules for CMake which will restrict the error messages and some of the more 'flexible' compilation error / warning outputs
-to be more concise and practical for learning purposes and it looks to be working as expected so far, for me in VSCode, my CMakeLists.txt looks like this.
+to be more concise and practical for learning purposes and it looks to be working as expected so far.
+
+#### CMakeLists.txt
 
 ```cmake
-cmake_minimum_required(VERSION 3.27)
+project(${PROJECT_NAME})
 
-project(LearnCpp
-    VERSION 1.0
-    LANGUAGES CXX
-)
+set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
 
-add_executable(LearnCpp
-    src/main.cpp
-)
+if(MSVC)
+    add_compile_options(/permissive-)
+else()
+    add_compile_options(-pedantic-errors)
+endif()
 
-target_compile_features(LearnCpp PRIVATE cxx_std_23)
+add_executable(${PROJECT_NAME} main.cpp)
 
-target_compile_options(LearnCpp PRIVATE
-    -Wall
-    -Weffc++
-    -Wextra
-    -Wconversion
-    -Wsign-conversion
-    -Werror
-    -pedantic-errors
-)
-
+if(MSVC)
+    target_compile_options(${PROJECT_NAME} PRIVATE /W4 /WX)
+else()
+    target_compile_options(${PROJECT_NAME} PRIVATE -Wall -Wextra -Wpedantic -Werror)
+endif()
 ```
+
+This should be placed in `Settings > Code style > File and Code Templates > CMakeLists.txt for C++ Executable`
 
 The `add_executable()` line is part of a set up for new projects, I was looking for a workaround for CMake and all of my settings to get automatically implemented when creating a new project. With the help of AI, I wrote a small bash script to scaffold new projects automatically, including CMakeLists.txt, presets, VS Code settings, the lot. You can find it in my [learncpp repo](https://github.com/DanCDay/learncpp/blob/main/scripts/newcpp) if you think you may need something similar.
 

@@ -1,9 +1,10 @@
 ---
 title: "Chapter 1.1 Statements and Structure of a Program"
 date: 2026-08-30T16:31:31+01:00
+summary: "Statements, functions and strings, plus breaking Hello World on purpose to see what the compiler has to say about it."
 draft: false
 lesson: "1.1"            # e.g. "1.6" — the learncpp.com lesson number, leave blank if not applicable
-tags: ["basics"]               # e.g. ["basics", "cherno"]
+tags: ["basics"]               # e.g. ["basics", "journal"]
 resources:             # what you were following along with
   - "learncpp.com §1.1"
 ---

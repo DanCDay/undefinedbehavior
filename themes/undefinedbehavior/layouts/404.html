@@ -1,0 +1,16 @@
+{{ define "main" }}
+<section class="window window--focused">
+  <h1 class="caps">404: page not found</h1>
+  <pre class="hero__terminal not-found"><code><span class="tok-prompt">$</span> <span class="hero__cmd">g++ -std=c++20 page.cpp -o page</span>
+<span class="tok-dim">page.cpp: In function ‘int main()’:</span>
+<b class="gcc-loc">page.cpp:404:10:</b> <b class="tok-err">error:</b> ‘page’ was not declared in this scope
+  404 |     open(page);
+      |          <span class="tok-err">^~~~</span>
+<span class="tok-dim">compilation terminated.</span></code></pre>
+  <div class="project-links">
+    <a class="include-tag--big" href="{{ "/" | relURL }}"><span class="nav-cmd">cd</span> ~</a>
+    <a class="include-tag--big" href="{{ "/posts/" | relURL }}"><span class="nav-cmd">ls</span> posts/</a>
+    <a class="include-tag--big" href="{{ "/tags/" | relURL }}"><span class="nav-cmd">grep</span> -r tags/</a>
+  </div>
+</section>
+{{ end }}

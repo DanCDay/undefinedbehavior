@@ -30,8 +30,8 @@ int main() {
                                      " through my time learning C++ in this Github "
                                      "repository." << '\n';
 
-    std::cout << "My main resources used for learning C++ have been learncpp.com"
-                 " and 'The Cherno' on YouTube, as a passive learning experience"
+    std::cout << "My main resource used for learning C++ has been learncpp.com,"
+                 " as a passive learning experience"
                  " I can't forget to add 'tokyospliff' livestreams as well!" << '\n';
 
     return 0;

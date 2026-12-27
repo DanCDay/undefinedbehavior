@@ -5,17 +5,21 @@ theme = "undefinedbehavior"
 enableRobotsTXT = true
 
 [params]
-  description = "a Junior QA Analyst's notes on learning C++, following learncpp.com and The Cherno"
+  description = "a Junior QA Analyst's notes on learning C++, following learncpp.com"
   github = "https://github.com/DanCDay/undefinedbehavior"
   rss = true
 
 [taxonomies]
   tag = "tags"
 
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 3
+
 [markup.goldmark.renderer]
   unsafe = true
 
 [markup.highlight]
-  style = "github-dark"
+  noClasses = false   # colours are in the theme's style.css
   lineNos = false
   codeFences = true

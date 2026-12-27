@@ -1,4 +1,4 @@
-{{ $level := "warning" }}
+{{ $level := "log" }}
 {{ if .Params.lesson }}{{ $level = "note" }}{{ end }}
 <article class="diag diag--{{ $level }}">
   <div class="diag__head">
@@ -6,18 +6,18 @@
     <span class="diag__loc">{{ .File.ContentBaseName }}{{ with .Params.lesson }}:{{ . }}{{ end }}</span>
   </div>
   <div class="diag__body">
-    <span class="diag__gutter">|</span>
+    <span class="diag__gutter" aria-hidden="true">|</span>
     <h2 class="diag__title"><a href="{{ .Permalink }}">{{ .Title }}</a></h2>
   </div>
   {{ if .Summary }}
   <div class="diag__body diag__body--text">
-    <span class="diag__gutter">|</span>
+    <span class="diag__gutter" aria-hidden="true">|</span>
     <p>{{ .Summary | plainify | truncate 180 }}</p>
   </div>
   {{ end }}
   <div class="diag__note">
-    <span class="diag__gutter">=</span>
-    <span class="tok-comment">note:</span> {{ .Date.Format "2006-01-02" }}
+    <span class="diag__gutter" aria-hidden="true">=</span>
+    {{ .Date.Format "2006-01-02" }}
     {{ with .Params.resources }} · {{ delimit . ", " }}{{ end }}
   </div>
   {{ with .Params.tags }}

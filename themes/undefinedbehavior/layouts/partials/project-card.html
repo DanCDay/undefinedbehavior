@@ -4,18 +4,18 @@
     <span class="diag__loc">{{ .File.ContentBaseName }}.cpp</span>
   </div>
   <div class="diag__body">
-    <span class="diag__gutter">|</span>
+    <span class="diag__gutter" aria-hidden="true">|</span>
     <h2 class="diag__title"><a href="{{ .Permalink }}">{{ .Title }}</a></h2>
   </div>
   {{ if .Summary }}
   <div class="diag__body diag__body--text">
-    <span class="diag__gutter">|</span>
+    <span class="diag__gutter" aria-hidden="true">|</span>
     <p>{{ .Summary | plainify | truncate 180 }}</p>
   </div>
   {{ end }}
   <div class="diag__note">
-    <span class="diag__gutter">=</span>
-    <span class="tok-comment">note:</span> status: {{ .Params.status | default "unknown" }} &middot; updated {{ .Date.Format "2006-01-02" }}
+    <span class="diag__gutter" aria-hidden="true">=</span>
+    status: {{ .Params.status | default "unknown" }} &middot; updated {{ .Date.Format "2006-01-02" }}
   </div>
   {{ with .Params.tags }}
   <div class="diag__includes">

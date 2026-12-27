@@ -1,5 +1,5 @@
 {{ define "main" }}
-<article class="post wrap">
+<article class="post window">
   <header class="post-header">
     <div class="post-header__struct">
       <span class="tok-kw">struct</span> <span class="tok-type">{{ .Title | plainify | title | replaceRE "[^A-Za-z0-9+.]" "" }}</span> <span class="tok-punct">{</span>
@@ -13,12 +13,13 @@
     </div>
     {{ with .Params.resources }}
     <div class="post-resources">
-      <span class="tok-comment">// resources referenced</span>
+      <div class="caps">Resources referenced</div>
       <ul>
         {{ range . }}<li>{{ . }}</li>{{ end }}
       </ul>
     </div>
     {{ end }}
+    {{ partial "toc.html" . }}
   </header>
 
   <div class="post-content">
@@ -34,10 +35,12 @@
     {{ range . }}<a href="{{ "/tags/" | relURL }}{{ . | urlize }}" class="include-tag">#include &lt;{{ . }}&gt;</a>{{ end }}
   </div>
   {{ end }}
-
-  <nav class="post-pager">
-    {{ with .PrevInSection }}<a class="pager-link pager-link--prev" href="{{ .Permalink }}">&larr; {{ .Title }}</a>{{ end }}
-    {{ with .NextInSection }}<a class="pager-link pager-link--next" href="{{ .Permalink }}">{{ .Title }} &rarr;</a>{{ end }}
-  </nav>
 </article>
+
+{{ if or .PrevInSection .NextInSection }}
+<nav class="post-pager" aria-label="More posts">
+  {{ with .PrevInSection }}<a class="pager-link pager-link--prev" href="{{ .Permalink }}">&larr; {{ .Title }}</a>{{ end }}
+  {{ with .NextInSection }}<a class="pager-link pager-link--next" href="{{ .Permalink }}">{{ .Title }} &rarr;</a>{{ end }}
+</nav>
+{{ end }}
 {{ end }}

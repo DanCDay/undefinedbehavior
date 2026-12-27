@@ -1,5 +1,5 @@
 {{ define "main" }}
-<article class="post wrap">
+<article class="post window">
   <header class="post-header">
     <div class="post-header__struct">
       <span class="tok-kw">class</span> <span class="tok-type">{{ .Title | plainify | title | replaceRE "[^A-Za-z0-9+.]" "" }}</span> <span class="tok-punct">{</span>
@@ -16,6 +16,7 @@
       {{ with .Params.demo }}<a href="{{ . }}" target="_blank" rel="noopener" class="include-tag include-tag--big">live demo &rarr;</a>{{ end }}
     </div>
     {{ end }}
+    {{ partial "toc.html" . }}
   </header>
 
   <div class="post-content">

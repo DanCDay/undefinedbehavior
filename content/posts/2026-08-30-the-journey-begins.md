@@ -1,9 +1,10 @@
 ---
 title: "The Journey Begins"
 date: 2026-08-30T15:36:28+01:00
+summary: "How I went from retail and public transport to QA in the games industry, and why I'm now learning C++."
 draft: false
 lesson: ""            # e.g. "1.6" — the learncpp.com lesson number, leave blank if not applicable
-tags: [journal]               # e.g. ["basics", "cherno"]
+tags: [journal]               # e.g. ["basics", "journal"]
 ---
 
 In 2025 I embarked on the mission of changing industries and joining the games industry. I had only worked in the Retail and Public Transport sectors since leaving school. Since I had no qualifications or degree, I tailored my CV around the technical skills I'd learned in my personal time and the soft skills I'd picked up in my roles up to that point. At the beginning of 2026 I was given the incredible opportunity to become a Junior Tech / Engine QA Analyst at a well known game developer.

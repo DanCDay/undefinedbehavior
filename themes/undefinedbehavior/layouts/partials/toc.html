@@ -1,0 +1,7 @@
+{{- /* Contents list, only once there are enough sections to need one */ -}}
+{{- if ge (len (findRE `<a href=` .TableOfContents)) 3 }}
+<nav class="post-toc" aria-labelledby="toc-title">
+  <div class="caps" id="toc-title">Contents</div>
+  {{ .TableOfContents }}
+</nav>
+{{- end -}}

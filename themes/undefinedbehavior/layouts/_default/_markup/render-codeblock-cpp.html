@@ -1,0 +1,12 @@
+{{- /* Compiler output pasted into a ```cpp block isn't C++: show it as the
+       terminal would, with only the diagnostics coloured. */ -}}
+{{- if findRE `(?m)^\S+:\d+:\d+: (error|warning|note): ` .Inner 1 -}}
+{{- $out := .Inner | htmlEscape -}}
+{{- $out = replaceRE `(?m)^(\S+:\d+:\d+:) error:` `<b class="gcc-loc">$1</b> <b class="tok-err">error:</b>` $out -}}
+{{- $out = replaceRE `(?m)^(\S+:\d+:\d+:) warning:` `<b class="gcc-loc">$1</b> <b class="tok-warn">warning:</b>` $out -}}
+{{- $out = replaceRE `(?m)^(\S+:\d+:\d+:) note:` `<b class="gcc-loc">$1</b> <b class="tok-note">note:</b>` $out -}}
+{{- $out = replaceRE `(?m)^(\s+\|\s+)([~^]+)` `$1<span class="tok-err">$2</span>` $out -}}
+<pre tabindex="0"><code>{{ $out | safeHTML }}</code></pre>
+{{- else -}}
+{{- (transform.HighlightCodeBlock .).Wrapped -}}
+{{- end -}}

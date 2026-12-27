@@ -1,9 +1,10 @@
 ---
 title: "{{ replace .Name "-" " " | title }}"
 date: {{ .Date }}
+summary: ""           # one or two sentences for the post list, leave blank to use the opening text
 draft: true
 lesson: ""            # e.g. "1.6" — the learncpp.com lesson number, leave blank if not applicable
-tags: []               # e.g. ["basics", "cherno"]
+tags: []               # e.g. ["basics", "journal"]
 resources:             # what you were following along with
   - "learncpp.com §"
 ---

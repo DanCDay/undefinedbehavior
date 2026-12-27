@@ -5,28 +5,22 @@
 {{ $projectCount := len $projects }}
 {{ $tagCount := len .Site.Taxonomies.tags }}
 
-<section class="hero">
-  <div class="wrap">
-    <pre class="hero__terminal" aria-hidden="false"><code><span class="tok-prompt">$</span> <span class="glitch-once" data-text="g++ -std=c++20 dan.cpp -o who_is_dan">g++ -std=c++20 dan.cpp -o who_is_dan</span>
+<section class="window window--focused" aria-label="About this site">
+    <pre class="hero__terminal"><code><span class="tok-prompt">$</span> <span class="hero__cmd">g++ -std=c++20 dan.cpp -o who_is_dan</span>
 <span class="tok-dim">dan.cpp: In journey ‘learning_cpp’:</span>
 <span class="tok-note">dan.cpp:1: note:</span> Junior QA Analyst in the games industry, learning C++
 <span class="tok-warn">dan.cpp:2: warning:</span> {{ .Site.Params.description }}
-<span class="tok-dim">dan.cpp: following</span> <span class="tok-note">learncpp.com</span><span class="tok-dim"> and</span> <span class="tok-note">The Cherno</span><span class="tok-dim">, lesson by lesson</span>
+<span class="tok-dim">dan.cpp: following</span> <span class="tok-note">learncpp.com</span><span class="tok-dim">, lesson by lesson</span>
 
-compilation succeeded: <span class="tok-note">{{ $count }} post{{ if ne $count 1 }}s{{ end }}</span>, <span class="tok-warn">{{ $projectCount }} project{{ if ne $projectCount 1 }}s{{ end }}</span>, <span class="tok-note">{{ $tagCount }} tag{{ if ne $tagCount 1 }}s{{ end }}</span>, <span class="tok-err">0 errors</span> generated.</code></pre>
-  </div>
+compilation succeeded: <span class="tok-note count">{{ $count }} post{{ if ne $count 1 }}s{{ end }}</span>, <span class="tok-warn count">{{ $projectCount }} project{{ if ne $projectCount 1 }}s{{ end }}</span>, <span class="tok-type count">{{ $tagCount }} tag{{ if ne $tagCount 1 }}s{{ end }}</span>, <span class="tok-ok">0 errors</span> generated.</code></pre>
 </section>
 
-<section class="wrap log-section">
-  <h1 class="section-heading"><span class="tok-comment">//</span> build log</h1>
+<section class="window log-section">
+  <h1 class="section-heading">Build log</h1>
   <div class="diag-list">
     {{ $recent := (union $posts $projects).ByDate.Reverse }}
     {{ range first 10 $recent }}
-      {{ if eq .Type "projects" }}
-        {{ partial "project-card.html" . }}
-      {{ else }}
-        {{ partial "post-card.html" . }}
-      {{ end }}
+      {{ partial "card.html" . }}
     {{ end }}
   </div>
   {{ if gt $count 10 }}

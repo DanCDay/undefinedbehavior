@@ -1,9 +1,10 @@
 ---
 title: "About"
 date: 2026-07-28
+layout: "plain"
 ---
 
-I'm Dan, a Junior QA Analyst in the games industry, currently teaching myself C++ by working through [learncpp.com](https://www.learncpp.com) and [The Cherno's](https://www.youtube.com/@TheCherno) C++ series on YouTube.
+I'm Dan, a Junior QA Analyst in the games industry, currently teaching myself C++ by working through [learncpp.com](https://www.learncpp.com).
 
 This is the log of that process including what I read, what I watched, what clicked, and what didn't. Lessons are numbered where they map onto learncpp.com so you can follow along or skip straight to the topic you care about.
 

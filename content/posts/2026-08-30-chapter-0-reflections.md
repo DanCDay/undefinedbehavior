@@ -4,6 +4,7 @@ date: 2026-08-30T15:43:52+01:00
 summary: "Getting CMake, CLion and VSCode set up on Linux, a script that scaffolds new projects, and finally understanding what the linker does."
 draft: false
 lesson: ""            # e.g. "1.6" — the learncpp.com lesson number, leave blank if not applicable
+chapter: "0"
 tags: ["basics"]               # e.g. ["basics", "journal"]
 resources:             # what you were following along with
   - "learncpp.com §0"

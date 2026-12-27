@@ -1,0 +1,8 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono" font-size="26">
+<rect width="1200" height="630" fill="#050505"/>
+<rect width="1200" height="72" fill="#0a0a0a"/><rect y="72" width="1200" height="2" fill="#1a1a1a"/>
+<text x="40" y="46" font-weight="800"><tspan fill="#9ab884">dan</tspan><tspan fill="#8a8a8a" font-weight="400">@</tspan><tspan fill="#7f97bd">undefinedbehavior</tspan><tspan fill="#8a8a8a" font-weight="400">:~$</tspan></text>
+<rect x="424" y="24" width="3" height="28" fill="#d4d4d4"/>
+<rect x="42" y="116" width="1116" height="472" rx="20" fill="#0e0e0e" stroke="#e6e6e6" stroke-width="4"/>
+<text x="90" y="540" fill="#8a8a8a">undefinedbehavior.co.uk</text>
+</svg>

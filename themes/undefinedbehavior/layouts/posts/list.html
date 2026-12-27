@@ -1,0 +1,30 @@
+{{ define "main" }}
+{{- /* Chapters in order, oldest post first. A post's chapter is its `chapter`,
+       or the first part of its `lesson`. Posts with neither go under Journal. */ -}}
+{{ $chapters := slice }}
+{{ $groups := newScratch }}
+{{ range .RegularPages.ByDate }}
+  {{ $c := "" }}
+  {{ with .Params.lesson }}{{ $c = index (split (string .) ".") 0 }}{{ end }}
+  {{ if ne .Params.chapter nil }}{{ with string .Params.chapter }}{{ $c = . }}{{ end }}{{ end }}
+  {{ if $c }}{{ $chapters = $chapters | append (int $c) }}{{ else }}{{ $c = "journal" }}{{ end }}
+  {{ $groups.Add (printf "g%s" $c) (slice .) }}
+{{ end }}
+<h1 class="visually-hidden">{{ .Title }}</h1>
+{{ range sort (uniq $chapters) }}
+<section class="window log-section">
+  <h2 class="section-heading" id="chapter-{{ . }}">Chapter {{ . }}</h2>
+  <div class="diag-list">
+    {{ range $groups.Get (printf "g%d" .) }}{{ partial "post-card.html" (dict "page" . "heading" "h3") }}{{ end }}
+  </div>
+</section>
+{{ end }}
+{{ with $groups.Get "gjournal" }}
+<section class="window log-section">
+  <h2 class="section-heading" id="journal">Journal</h2>
+  <div class="diag-list">
+    {{ range . }}{{ partial "post-card.html" (dict "page" . "heading" "h3") }}{{ end }}
+  </div>
+</section>
+{{ end }}
+{{ end }}

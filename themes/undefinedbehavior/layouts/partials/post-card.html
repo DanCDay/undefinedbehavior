@@ -1,3 +1,6 @@
+{{ $heading := "h2" }}{{ $page := . }}
+{{ if reflect.IsMap . }}{{ $heading = .heading }}{{ $page = .page }}{{ end }}
+{{ with $page }}
 {{ $level := "log" }}
 {{ if .Params.lesson }}{{ $level = "note" }}{{ end }}
 <article class="diag diag--{{ $level }}">
@@ -7,7 +10,7 @@
   </div>
   <div class="diag__body">
     <span class="diag__gutter" aria-hidden="true">|</span>
-    <h2 class="diag__title"><a href="{{ .Permalink }}">{{ .Title }}</a></h2>
+    {{ printf "<%s class=\"diag__title\">" $heading | safeHTML }}<a href="{{ .Permalink }}">{{ .Title }}</a>{{ printf "</%s>" $heading | safeHTML }}
   </div>
   {{ if .Summary }}
   <div class="diag__body diag__body--text">
@@ -26,3 +29,4 @@
   </div>
   {{ end }}
 </article>
+{{ end }}

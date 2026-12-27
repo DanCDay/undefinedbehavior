@@ -4,6 +4,7 @@ date: 2026-09-08T09:59:41+01:00
 summary: "My thoughts on the rest of Chapter 1 in one post, starting with comments."
 draft: true
 lesson: ""            # e.g. "1.6" — the learncpp.com lesson number, leave blank if not applicable
+chapter: "1"
 tags: ["basics"]               # e.g. ["basics", "journal"]
 resources:             # what you were following along with
   - "learncpp.com §1.0"

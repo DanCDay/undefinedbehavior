@@ -1,0 +1,16 @@
+{{- /* Draws the page's 1200x630 link preview on assets/og/base.png and returns it */ -}}
+{{- $label := "" -}}{{- $colour := "#8a8a8a" -}}{{- $title := .Title -}}
+{{- if .IsHome -}}
+  {{- $label = "learning C++, one lesson at a time" -}}
+{{- else if and .IsPage (eq .Type "projects") -}}
+  {{- $label = printf "project: %s.cpp" .File.ContentBaseName -}}{{- $colour = "#6fada4" -}}
+{{- else if and .IsPage (eq .Type "posts") -}}
+  {{- $label = printf "log: %s" (.Date.Format "2006-01-02") -}}{{- $colour = "#e0c48c" -}}
+  {{- with .Params.lesson -}}{{- $label = printf "note: lesson %s" . -}}{{- $colour = "#7f97bd" -}}{{- end -}}
+{{- end -}}
+{{- $font := resources.Get "og/JetBrainsMono-ExtraBold.otf" -}}
+{{- $size := cond (gt (strings.RuneCount $title) 60) 50 60 -}}
+{{- $filters := slice
+  (images.Text $label (dict "color" $colour "size" 30 "x" 90 "y" 165 "font" $font))
+  (images.Text $title (dict "color" "#ffffff" "size" $size "linespacing" 14 "x" 90 "y" 225 "font" $font)) -}}
+{{- return ((resources.Get "og/base.png").Filter $filters) -}}

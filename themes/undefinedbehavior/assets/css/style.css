@@ -93,6 +93,8 @@ a:hover { color: var(--white); }
 .skip-link:not(:focus) { transform: translateY(-110%); }
 #main:focus { outline: none; }
 
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
 /* ---------------- tokens ---------------- */
 .tok-prompt, .tok-ok { color: var(--sage); }
 .tok-dim, .tok-punct { color: var(--text-dim); }
@@ -313,6 +315,27 @@ a:hover { color: var(--white); }
   overflow-x: auto;
 }
 .post-content pre code { padding: 0; font-size: inherit; color: var(--text); background: none; }
+.code-box { position: relative; margin: 18px 0; }
+.code-box pre { margin: 0; }
+.copy-button {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  padding: 6px 10px;
+  font: inherit;
+  font-size: 12px;
+  color: var(--text-soft);
+  background: var(--bg-hover);
+  border: 0;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.copy-button:hover { color: var(--white); background: var(--edge-bright); }
+/* with a mouse, only while the block is in use, so it doesn't sit over code */
+@media (hover: hover) {
+  .copy-button { opacity: 0; }
+  .code-box:hover .copy-button, .code-box:focus-within .copy-button { opacity: 1; }
+}
 .gcc-loc { color: var(--text-bright); }
 
 .post-content blockquote { margin: 18px 0; padding-left: 24px; font-style: italic; color: var(--text-soft); }
